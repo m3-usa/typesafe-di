@@ -452,7 +452,9 @@ describe('Design', () => {
                 await design.use({})(async () => {
                     throw new Error('fail');
                 });
-            } catch (e) {}
+            } catch {
+                // expected: the error is rethrown after finalizing
+            }
             expect(messages).toEqual(['resource creating', 'resource finalizing']);
         });
     });

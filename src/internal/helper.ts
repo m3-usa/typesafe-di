@@ -12,7 +12,7 @@ async function pick<T, K extends keyof T>(
 
 export const inject =
     <T, K extends keyof T, V>(f: (params: { [P in K]: T[P] }) => V | Promise<V>, keys: K[]) =>
-    async (injector: InjectorFor<T, K>): Promise<V> => {
+    async (injector: NoInfer<InjectorFor<T, K>>): Promise<V> => {
         const params = await pick(injector, keys);
         return f(params);
     };
